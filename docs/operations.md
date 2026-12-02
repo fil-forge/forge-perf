@@ -248,9 +248,15 @@ A run's spans in Tempo carry its run ID as the resource attribute `forge_perf.ru
 
 GitHub starts `publish.yml`'s 15-minute schedule hours late, so the results bucket dispatches it instead. The bucket sends its events to EventBridge. The rule `forge-perf-record-published` matches a new run record under `published/<box>/` (never `heartbeat.json`), and the API destination `forge-perf-publish-dispatch` posts a `workflow_dispatch` of `publish.yml` on main. The page updates a few minutes after a run ends. The bootstrap root creates all of it, with a placeholder in place of the token, and the schedule stays as the fallback.
 
-The token is a fine-grained GitHub personal access token. The box never holds it: it lives only in the EventBridge connection `forge-perf-github-dispatch`, and the root ignores later changes to that connection's credentials, so an apply never puts the placeholder back.
+The token is a fine-grained GitHub personal access token. The box never holds it: it lives only in the EventBridge connection `forge-perf-github-dispatch`, and the root ignores later changes to that connection's credentials, so an apply never puts the placeholder back. When GitHub refuses the token, the connection's state is `DEAUTHORIZED` and every dispatch fails until a new one is put in.
 
-1. Under Settings, Developer settings, Fine-grained tokens, create a token with resource owner `fil-forge`, repository access to `fil-forge/forge-perf` only, the permission Actions: Read and write, and the longest expiry the organization allows. The organization may have to approve it before it works.
+Every command below runs against us-east-2, whatever region the shell defaults to:
+
+```sh
+export AWS_REGION=us-east-2
+```
+
+1. At <https://github.com/settings/personal-access-tokens/new> (Settings, Developer settings, Fine-grained tokens), create a token with resource owner `fil-forge`, repository access to `fil-forge/forge-perf` only, the permission Actions: Read and write, and the longest expiry the organization allows. The organization may have to approve it before it works.
 2. Put it in the connection. The script prompts for the token, writes the request to a file only you can read and removes it, so the token never becomes a command-line argument:
 
    ```sh
@@ -271,7 +277,7 @@ The token is a fine-grained GitHub personal access token. The box never holds it
 
 3. `aws events describe-connection --name forge-perf-github-dispatch --query ConnectionState` prints `AUTHORIZED` once the update settles.
 
-After the next run, `gh run list -R fil-forge/forge-perf -w publish.yml -L 3` shows a `workflow_dispatch` run that started within a minute or two of the record. When GitHub refuses a dispatch, for instance with an expired token, EventBridge retries for an hour and drops it, `FailedInvocations` on the rule rises in CloudWatch, and the page falls back to the schedule.
+After the next run, `gh run list -R fil-forge/forge-perf -w publish.yml -L 3` shows a `workflow_dispatch` run that started within a minute or two of the record. EventBridge retries a dispatch GitHub rate-limits or fails on for up to an hour. It drops one GitHub refuses, for instance with an expired token, without retrying: `FailedInvocations` on the rule rises in CloudWatch and the page falls back to the schedule. A record that lands before a new token is in stays off the page until a publish runs, so after putting one in, run `gh workflow run publish.yml -R fil-forge/forge-perf` once.
 
 ### The waker
 
