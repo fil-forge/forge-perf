@@ -66,9 +66,9 @@ chmod +x "$work/bin/docker"
 export PATH="$work/bin:$PATH"
 
 node="ingot ingot-postgres ingot-openbao piri-0 piri-postgres"
-central="upload postgres hilt hilt-postgres hilt-vault swarf swarf-postgres plc plc-postgres delegator signing-service dynamodb-local minio"
+central="upload postgres hilt hilt-postgres hilt-vault swarf swarf-postgres plc plc-postgres delegator delegator-postgres signing-service minio"
 other="blockchain email guppy indexer redis ipni piri-minio"
-oneshot="ingot-openbao-init piri-postgres-init upload-init hilt-init ipni-init"
+oneshot="ingot-openbao-init piri-postgres-init upload-init hilt-init ipni-init delegator-init"
 
 # fixture: every service up, one address each; node -> central and
 # upload -> piri-0 at 15 ms, everything else at 0.1 ms.

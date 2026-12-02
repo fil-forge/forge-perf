@@ -329,7 +329,7 @@
     "service": {"enum": [
       "ingot", "ingot-postgres", "ingot-openbao", "piri-0", "piri-postgres",
       "upload", "postgres", "hilt", "hilt-postgres", "hilt-vault", "swarf", "swarf-postgres", "plc",
-      "plc-postgres", "delegator", "signing-service", "dynamodb-local", "minio",
+      "plc-postgres", "delegator", "delegator-postgres", "signing-service", "dynamodb-local", "minio",
       "blockchain", "email", "guppy", "indexer", "redis", "ipni", "piri-minio"]},
     "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
