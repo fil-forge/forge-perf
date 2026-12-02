@@ -248,9 +248,15 @@ A run's spans in Tempo carry its run ID as the resource attribute `forge_perf.ru
 
 GitHub starts `publish.yml`'s 15-minute schedule hours late, so the results bucket dispatches it instead. The bucket sends its events to EventBridge. The rule `forge-perf-record-published` matches a new run record under `published/<box>/` (never `heartbeat.json`), and the API destination `forge-perf-publish-dispatch` posts a `workflow_dispatch` of `publish.yml` on main. The page updates a few minutes after a run ends. The bootstrap root creates all of it, with a placeholder in place of the token, and the schedule stays as the fallback.
 
-The token is a fine-grained GitHub personal access token. The box never holds it: it lives only in the EventBridge connection `forge-perf-github-dispatch`, and the root ignores later changes to that connection's credentials, so an apply never puts the placeholder back.
+The token is a fine-grained GitHub personal access token. The box never holds it: it lives only in the EventBridge connection `forge-perf-github-dispatch`, and the root ignores later changes to that connection's credentials, so an apply never puts the placeholder back. When GitHub refuses the token, the connection's state is `DEAUTHORIZED` and every dispatch fails until a new one is put in.
 
-1. Under Settings, Developer settings, Fine-grained tokens, create a token with resource owner `fil-forge`, repository access to `fil-forge/forge-perf` only, the permission Actions: Read and write, and the longest expiry the organization allows. The organization may have to approve it before it works.
+Every command below runs against us-east-2, whatever region the shell defaults to:
+
+```sh
+export AWS_REGION=us-east-2
+```
+
+1. At <https://github.com/settings/personal-access-tokens/new> (Settings, Developer settings, Fine-grained tokens), create a token with resource owner `fil-forge`, repository access to `fil-forge/forge-perf` only, the permission Actions: Read and write, and the longest expiry the organization allows. The organization may have to approve it before it works.
 2. Put it in the connection. The script prompts for the token, writes the request to a file only you can read and removes it, so the token never becomes a command-line argument:
 
    ```sh
@@ -271,13 +277,19 @@ The token is a fine-grained GitHub personal access token. The box never holds it
 
 3. `aws events describe-connection --name forge-perf-github-dispatch --query ConnectionState` prints `AUTHORIZED` once the update settles.
 
-After the next run, `gh run list -R fil-forge/forge-perf -w publish.yml -L 3` shows a `workflow_dispatch` run that started within a minute or two of the record. When GitHub refuses a dispatch, for instance with an expired token, EventBridge retries for an hour and drops it, `FailedInvocations` on the rule rises in CloudWatch, and the page falls back to the schedule.
+After the next run, `gh run list -R fil-forge/forge-perf -w publish.yml -L 3` shows a `workflow_dispatch` run that started within a minute or two of the record. EventBridge retries a dispatch GitHub rate-limits or fails on for up to an hour. It drops one GitHub refuses, for instance with an expired token, without retrying: `FailedInvocations` on the rule rises in CloudWatch and the page falls back to the schedule. A record that lands before a new token is in stays off the page until a publish runs, so after putting one in, run `gh workflow run publish.yml -R fil-forge/forge-perf` once.
 
 ### The waker
 
 With `SLEEP_WHEN_IDLE=1` in `config/launch.conf`, the persistent box powers itself off when it has nothing to do ([runner.md](runner.md#sleeping)), and the Lambda `forge-perf-waker` starts it again. The bootstrap root creates the function, its role, its log group and a rule that runs it every five minutes. Its code is `scripts/waker/waker.py`, zipped at apply time with `config/images.tracked` and `config/smelt.conf`, so a change to any of the three reaches the function at the next apply of this root.
 
-Each run finds the box by its tags. A box in any state other than stopped is left alone, and so is a stopped box whose last heartbeat does not say `asleep`: the waker starts only a box that put itself to sleep. It then starts the box for the first of three reasons that holds: the heartbeat's `wake_at` has come, a `/forge-perf` request newer than the heartbeat is waiting, or main's set (smelt's head and the ten image digests, all public) is not among the heartbeat's `seen_keys`. It starts the box for one reason at most once in six hours, and writes each attempt to `published/main/waker.json`. The role can start an instance tagged `Project=forge-perf` and `Box=main` and nothing else, and the function holds no GitHub credential.
+Each run finds the box by its tags. A box in any state other than stopped is left alone, and so is a stopped box whose last heartbeat does not say `asleep`: the waker starts only a box that put itself to sleep. It then starts the box for the first of three reasons that holds: the heartbeat's `wake_at` has come, a `/forge-perf` request newer than the heartbeat is waiting, or main's set (smelt's head and the ten image digests, all public) is not among the heartbeat's `seen_keys`. It starts the box for one reason at most once in six hours, and writes each attempt to `published/main/waker.json`. The role can start an instance tagged `Project=forge-perf` and `Box=main` and nothing else, and the function holds no GitHub credential. The set the waker compares holds smelt and the images, not forge-perf, so a merge here changes no reason: a sleeping box takes it at its next wake, or at once after `scripts/operator/wake.sh main`.
+
+The `aws` commands below run against us-east-2, whatever region the shell defaults to:
+
+```sh
+export AWS_REGION=us-east-2
+```
 
 Turn sleeping on in this order, so the box never sleeps with nothing to wake it:
 
