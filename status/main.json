@@ -3,5 +3,9 @@
     "no_data"
   ],
   "conditions": [],
+  "idle_since": {
+    "at": "2026-12-02T13:54:23Z",
+    "up_since": "2026-12-02T13:47:12Z"
+  },
   "infra_streak": 0
 }
