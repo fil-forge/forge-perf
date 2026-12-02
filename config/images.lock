@@ -7,7 +7,6 @@
 POSTGRES_IMAGE        postgres:16-alpine                                   sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
 OPENBAO_IMAGE         openbao/openbao:2.6                                  sha256:a60afafda36337abe833c4a63894bf1095098f29abea4091e7e555a33dd52889
 REDIS_IMAGE           redis:7-alpine                                       sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
-DYNAMODB_LOCAL_IMAGE  amazon/dynamodb-local:latest                         sha256:ff89bd48ff32cd8d9be5fee8873b65b8854dc408f1afe881be6eb00247bc0dab
 SMTP4DEV_IMAGE        rnwood/smtp4dev:v3                                   sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
 IPNI_IMAGE            ghcr.io/fil-forge/storetheindex:latest               sha256:b2febb3eb0a8ba3611916066f27314d79fb910620864cc92a6cabe384289e869
 BLOCKCHAIN_IMAGE      ghcr.io/fil-forge/filecoin-localdev:fc39541          sha256:5538f99ab97101642139d5bb001f98cbf88f8c13e6b515cae0760bb7a7ee3822
