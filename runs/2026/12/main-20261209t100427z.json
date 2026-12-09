@@ -1,0 +1,542 @@
+{
+  "box": {
+    "ami_id": "ami-03e774c3214166a53",
+    "arch": "arm64",
+    "availability_zone": "us-east-2a",
+    "cpu": {
+      "cores": 64,
+      "features": [
+        "fp",
+        "asimd",
+        "evtstrm",
+        "aes",
+        "pmull",
+        "sha1",
+        "sha2",
+        "crc32",
+        "atomics",
+        "fphp",
+        "asimdhp",
+        "cpuid",
+        "asimdrdm",
+        "jscvt",
+        "fcma",
+        "lrcpc",
+        "dcpop",
+        "sha3",
+        "asimddp",
+        "sha512",
+        "sve",
+        "asimdfhm",
+        "dit",
+        "uscat",
+        "ilrcpc",
+        "flagm",
+        "sb",
+        "paca",
+        "pacg",
+        "dcpodp",
+        "sve2",
+        "sveaes",
+        "svepmull",
+        "svebitperm",
+        "svesha3",
+        "flagm2",
+        "frint",
+        "svei8mm",
+        "svebf16",
+        "i8mm",
+        "bf16",
+        "dgh",
+        "rng",
+        "bti",
+        "ecv",
+        "afp",
+        "wfxt"
+      ],
+      "implementer": "0x41",
+      "part": "0xd84"
+    },
+    "docker_compose": "5.5.1",
+    "docker_server": "29.8.1",
+    "id": "main",
+    "instance_type": "m9gd.16xlarge",
+    "kernel": "7.0.0-1012-aws",
+    "mem_total_bytes": 265546084352,
+    "nvme": {
+      "filesystem": "ext4",
+      "model": "Amazon EC2 NVMe Instance Storage",
+      "size_bytes": 3800000000000
+    },
+    "region": "us-east-2",
+    "tier": 3
+  },
+  "catalog": {
+    "buckets": 2,
+    "dead_on_arrival_bytes": 54281352,
+    "forge_bytes": 580323836,
+    "live_blocks": 18614,
+    "live_bytes": 502293540,
+    "local_bytes": 27519199,
+    "missing_blocks": 0,
+    "unmeasured_bytes": 0
+  },
+  "drill": {
+    "requests": {
+      "backend_s3_errors": 0,
+      "integrity_failures": 0,
+      "status_408": 0,
+      "status_429": 0,
+      "status_5xx": 0,
+      "total": 1150093,
+      "transport_errors": 0
+    },
+    "results": {
+      "blobs_written": 14722,
+      "bytes_ingested": 1999896878516,
+      "bytes_read_back": 2018020759038,
+      "bytes_restored": 1336875646237,
+      "cache_served": {
+        "read_back_median_bytes_per_s": 2943382846.9333334,
+        "read_back_p5_bytes_per_s": 2488987011.3333335,
+        "restore_median_bytes_per_s": 1784436242.2666667,
+        "restore_p5_bytes_per_s": 1445407291.2,
+        "restore_ranged_gets_median_per_s": 1468.4666666666667
+      },
+      "cap_reached": true,
+      "ingest_cutoff_s": 642.754296567,
+      "ingest_median_bytes_per_s": 3014246546.9333334,
+      "ingest_p5_bytes_per_s": 2586276336.5,
+      "ingest_sent_bytes": 1999896878516,
+      "sustained_windows": 21,
+      "total_windows": 23,
+      "window_ingest_bytes_per_s": [
+        3821234067.366667,
+        3817758408.1,
+        3589482972.4333334,
+        3841040384.8333335,
+        3682252344.5666666,
+        3418404274.366667,
+        2629374107.5,
+        2802667506.0666666,
+        2968250088.4,
+        2785413212.9666667,
+        3005553988.9333334,
+        3275701852.5333333,
+        2668429024.9333334,
+        2409491842.766667,
+        3032662447.3333335,
+        3157643976.4333334,
+        3014246546.9333334,
+        2586276336.5,
+        2597490676.733333,
+        3083008443.5333333,
+        2925872183.366667,
+        570841936.6333333,
+        0
+      ],
+      "window_read_back_bytes_per_s": [
+        193279747.8,
+        2642503763.733333,
+        3946724957.866667,
+        3669447825.133333,
+        3751457047.766667,
+        3866934961.9666667,
+        3705542882.5,
+        2902244031.266667,
+        2699161293.266667,
+        2943382846.9333334,
+        2943900114.4333334,
+        2833491377.733333,
+        3288702537.733333,
+        3029134650.5,
+        2488987011.3333335,
+        2653536976.9666667,
+        3292783899.633333,
+        3182299003.133333,
+        2759658530.5666666,
+        2494743626.0666666,
+        2863487567.5333333,
+        3086170503.2,
+        1993405260.1333334
+      ],
+      "window_restore_bytes_per_s": [
+        2236538617.766667,
+        2002196216.3666666,
+        1830614838.6,
+        1636645934.3666666,
+        1445407291.2,
+        1400927926.3,
+        1897966443.2333333,
+        1761913044.7,
+        1665612159.4333334,
+        1864424493.0333333,
+        1780473950.6,
+        1681850041.9333334,
+        1844513526.3666666,
+        1880704259.9666667,
+        1776249240.1,
+        1661438940.7,
+        1728153403.1666667,
+        1831646065.6666667,
+        1848689910.7333333,
+        1799439108.6666667,
+        1784436242.2666667,
+        2766485493.6,
+        3498387816.866667
+      ],
+      "writes_median_per_s": 22.233333333333334
+    },
+    "settings": {
+      "accounts": 64,
+      "duration_s": 7200,
+      "enforce_floor": false,
+      "keep_objects": true,
+      "manifest": "perf-piri-1-postgres-s3",
+      "profile": "import",
+      "progress_s": 30,
+      "ramp_s": 10,
+      "rate_target_bytes_per_s": 6000000000,
+      "restore_scale_permille": 250,
+      "stop_ingest_at_bytes": 2000000000000,
+      "verify_lag_max_s": 60,
+      "verify_lag_min_s": 30,
+      "window_s": 30,
+      "workers": 64
+    }
+  },
+  "experiment": null,
+  "instrument": {
+    "box_fingerprint": "4d7de5899dd545e79a85c99a16467afaf6d3678ec95a8f2d36bbaec507d1c66c",
+    "fingerprint": "0f31c7f4b83f986e7aa6ccc034550970f81490187a43e4e1d0d33e3960d0d07b"
+  },
+  "latency": {
+    "after": {
+      "central_to_node_median_ms": 25,
+      "connect_median_max_ms": 25.07,
+      "host_to_ingot_ms": 0.01,
+      "intra_group_max_ms": 0.032,
+      "node_to_central_median_ms": 25,
+      "ok": true
+    },
+    "before": {
+      "central_to_node_median_ms": 25,
+      "connect_median_max_ms": 25.0765,
+      "host_to_ingot_ms": 0.0075,
+      "intra_group_max_ms": 0.034,
+      "node_to_central_median_ms": 25,
+      "ok": true
+    },
+    "central_ips_stable": true,
+    "jitter_ms": 0,
+    "max_drift_pct": 0.0,
+    "pairs": 9,
+    "target_rtt_ms": 25,
+    "tolerance_pct": 10
+  },
+  "network": {
+    "allowance_exceeded": {
+      "bw_in": 0,
+      "bw_out": 377591048,
+      "conntrack": 0,
+      "linklocal": 0,
+      "pps": 0
+    },
+    "egress_bytes_per_s_median": 3106379630,
+    "seconds_above_baseline": 102
+  },
+  "outcome": {
+    "class": "valid",
+    "drill_exit": 0,
+    "failure_codes": [],
+    "flags": [
+      "nic_allowance_exceeded",
+      "traced"
+    ],
+    "reasons": [],
+    "restarted_services": [],
+    "stopped_step": null
+  },
+  "pairing_id": null,
+  "provenance": {
+    "forge_perf": {
+      "instrument_tree": "a8ecd510c6b2f019c270bdf7b9de7bbbf5fb117c4b425e1a4077ed5b84daec9c",
+      "sha": "7c847a6b678d84c11ed930e5b0c83258d7773272"
+    },
+    "harness": {
+      "binary_sha256": "0ef269f597981b0d916b4d6754796fce6c58c0accf009735896780dfb7f20057",
+      "go_version": "go1.27.3",
+      "modified": false,
+      "sha": "b46ffe5b10f4a4f21ae6ea0a335e31989e832a21"
+    },
+    "images": [
+      {
+        "digest": "sha256:ff89bd48ff32cd8d9be5fee8873b65b8854dc408f1afe881be6eb00247bc0dab",
+        "ref": "latest",
+        "repo": "amazon/dynamodb-local",
+        "revision": null,
+        "role": "instrument",
+        "services": [],
+        "source": null
+      },
+      {
+        "digest": "sha256:1c52f05005050601cea87b07b7ff071c8ce9d8dcf439de6382a92d0a6aafd654",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/delegator",
+        "revision": "70c73de6e7905f3e14dd041914436c2b91e78836",
+        "role": "under_test",
+        "services": [
+          "delegator",
+          "delegator-init"
+        ],
+        "source": "https://github.com/fil-forge/delegator"
+      },
+      {
+        "digest": "sha256:5adecd74dc3b5ba523ac070bfcda9b05b3be44cc2f3c2df448f89f8401761e4a",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/did-method-plc",
+        "revision": "81918de0a4e4a2182d8770f27cb42b4a65bf7316",
+        "role": "under_test",
+        "services": [
+          "plc"
+        ],
+        "source": "https://github.com/fil-forge/did-method-plc"
+      },
+      {
+        "digest": "sha256:5538f99ab97101642139d5bb001f98cbf88f8c13e6b515cae0760bb7a7ee3822",
+        "ref": "fc39541",
+        "repo": "ghcr.io/fil-forge/filecoin-localdev",
+        "revision": "fc3954106d9eafc56ea04375c12f91b7c6f38378",
+        "role": "instrument",
+        "services": [
+          "blockchain"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:fd9493dc30d383f57bf8550ebe23844f3259c104fa2cbaabfd1e5c9ef74fba0a",
+        "ref": "main-dev",
+        "repo": "ghcr.io/fil-forge/guppy",
+        "revision": "d32b5e31f0c20bc6a2e23cbf5d9e0ae2fc676c0e",
+        "role": "under_test",
+        "services": [
+          "guppy"
+        ],
+        "source": "https://github.com/fil-forge/guppy"
+      },
+      {
+        "digest": "sha256:de5ecd36cd12c368cf4873a19b4bb190e4f877319dda568ab233e2698a424de8",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/hilt",
+        "revision": "af34b7efc2691b85d4cab4c31105e5845478cbf6",
+        "role": "under_test",
+        "services": [
+          "hilt",
+          "hilt-init"
+        ],
+        "source": "https://github.com/fil-forge/hilt"
+      },
+      {
+        "digest": "sha256:24ec8d0b10c039d9020acc8d90940e376160973d7dbddd0be95d0f8fcd2deaff",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/indexing-service",
+        "revision": "beb8c158eaf730b39c875cc9d3b0e3985029ae8b",
+        "role": "under_test",
+        "services": [
+          "indexer"
+        ],
+        "source": "https://github.com/fil-forge/indexing-service"
+      },
+      {
+        "digest": "sha256:c848f6210f3e6e4992b1eeda5e1d7540f2d58b30c42a648efb10c6abc78aedb5",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/ingot",
+        "revision": "c923f2665794c67bd7199a16cca85a58ec0be648",
+        "role": "under_test",
+        "services": [
+          "ingot"
+        ],
+        "source": "https://github.com/fil-forge/ingot"
+      },
+      {
+        "digest": "sha256:04c3b07ebfa1bf526a7895f41bacfc533b39635c86f263eae65dcf9e71b1c8c5",
+        "ref": "RELEASE.2025-10-15T17-29-55Z",
+        "repo": "ghcr.io/fil-forge/minio",
+        "revision": "11d4cf7430ee783cd8e903669f482cadfbebcd82",
+        "role": "instrument",
+        "services": [
+          "minio"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:afd067872e3a21442ee246b7082c34986d0309250d4f59416574878b49faf882",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/piri",
+        "revision": "aa2cc43ea5172499b3e0f43eea7ce4158a43d18a",
+        "role": "under_test",
+        "services": [
+          "piri-0"
+        ],
+        "source": "https://github.com/fil-forge/piri"
+      },
+      {
+        "digest": "sha256:2766d9932c317442224a76e9cdc16eaf6b998f3d96d1f341142046910a4b01cc",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/piri-signing-service",
+        "revision": "cb93edf32fbc2b62d7348f3192a51809221652eb",
+        "role": "under_test",
+        "services": [
+          "signing-service"
+        ],
+        "source": "https://github.com/fil-forge/piri-signing-service"
+      },
+      {
+        "digest": "sha256:fb18c16cabea3eeb626724fce9df593f9a0d18bc1ce78dc4744a16b4240c6fb3",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/sprue",
+        "revision": "ac0f21e338618903550c201ec8ae097d8da7a483",
+        "role": "under_test",
+        "services": [
+          "upload",
+          "upload-init"
+        ],
+        "source": "https://github.com/fil-forge/sprue"
+      },
+      {
+        "digest": "sha256:b2febb3eb0a8ba3611916066f27314d79fb910620864cc92a6cabe384289e869",
+        "ref": "latest",
+        "repo": "ghcr.io/fil-forge/storetheindex",
+        "revision": "affab9f078660b78dec2d028fd8cf221220c4a1d",
+        "role": "instrument",
+        "services": [
+          "ipni",
+          "ipni-init"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:e6fd78d769124f0d2340057c3be3812346917b665a4c52746a1db860a153ae9e",
+        "ref": "main",
+        "repo": "ghcr.io/fil-forge/swarf",
+        "revision": "4b46b3dc2949bad39117d6fa57e3706a73607545",
+        "role": "under_test",
+        "services": [
+          "swarf"
+        ],
+        "source": "https://github.com/fil-forge/swarf"
+      },
+      {
+        "digest": "sha256:b09d9b21381f47a79b3cbcb30da25266dc17186ea00ae65e99fdc51396f48e70",
+        "ref": "v0.16",
+        "repo": "nicolaka/netshoot",
+        "revision": null,
+        "role": "instrument",
+        "services": [
+          "netem"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:a60afafda36337abe833c4a63894bf1095098f29abea4091e7e555a33dd52889",
+        "ref": "2.6",
+        "repo": "openbao/openbao",
+        "revision": "63a65e6b907589dbb952c371a70260a065bf8bd7",
+        "role": "instrument",
+        "services": [
+          "hilt-vault",
+          "hilt-vault-init",
+          "ingot-openbao",
+          "ingot-openbao-init"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:fd328de2552466ad78385e1b1289c3f2402b1c45f265b252aab1955b42845ac1",
+        "ref": "0.161.0",
+        "repo": "otel/opentelemetry-collector-contrib",
+        "revision": "619d1d0d06e9488a4a38e993f09605bbc13db592",
+        "role": "instrument",
+        "services": [
+          "otel-collector"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+        "ref": "16-alpine",
+        "repo": "postgres",
+        "revision": null,
+        "role": "instrument",
+        "services": [
+          "delegator-postgres",
+          "hilt-postgres",
+          "ingot-postgres",
+          "piri-postgres",
+          "piri-postgres-init",
+          "plc-postgres",
+          "postgres",
+          "swarf-postgres"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+        "ref": "7-alpine",
+        "repo": "redis",
+        "revision": null,
+        "role": "instrument",
+        "services": [
+          "redis"
+        ],
+        "source": null
+      },
+      {
+        "digest": "sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537",
+        "ref": "v3",
+        "repo": "rnwood/smtp4dev",
+        "revision": null,
+        "role": "instrument",
+        "services": [
+          "email"
+        ],
+        "source": null
+      }
+    ],
+    "smelt": {
+      "sha": "711cf1591f61cc2c378e337a82c81a82c6766ea9"
+    }
+  },
+  "run_id": "main-20261209t100427z",
+  "schema": "forge-perf.run/v1",
+  "series": "per-trigger",
+  "time": {
+    "drill_finished_at": "2026-12-09T10:17:44Z",
+    "drill_started_at": "2026-12-09T10:05:46Z",
+    "run_finished_at": "2026-12-09T10:18:46Z",
+    "run_started_at": "2026-12-09T10:04:27Z",
+    "stack_up_at": "2026-12-09T10:05:18Z"
+  },
+  "trace": {
+    "dropped_spans": 0,
+    "file_bytes": 1240781636,
+    "file_sha256": "a3ccd8698b468ce766cdd24c3ef778e1e9eee5061ba4e950c8b6b9b99218efde",
+    "ratio": 0.1,
+    "spans": 2054375,
+    "spans_by_service": {
+      "hilt": 190,
+      "ingot": 1857612,
+      "other": 0,
+      "piri": 123426,
+      "sprue": 73147
+    },
+    "traces": 129819
+  },
+  "trigger": {
+    "changed": [
+      "piri",
+      "piri-signing-service"
+    ],
+    "reason": "image"
+  }
+}
